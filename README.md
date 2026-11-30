@@ -63,10 +63,10 @@ Free sources: Sentinel-2 L2A (Copernicus / Planetary Computer), Landsat Collecti
 
 ## References
 
-- Nielsen, A. A. (2007). The regularized iteratively reweighted MAD method for change detection in multi- and hyperspectral data. *IEEE Transactions on Image Processing*, 16(2), 463–478. https://doi.org/10.1109/TIP.2006.888195
-- Canty, M. J. (2019). *Image Analysis, Classification and Change Detection in Remote Sensing: With Algorithms for Python* (4th ed.). CRC Press.
-- Key, C. H., & Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., *FIREMON: Fire Effects Monitoring and Inventory System* (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station.
-- Otsu, N. (1979). A threshold selection method from gray-level histograms. *IEEE Transactions on Systems, Man, and Cybernetics*, 9(1), 62–66. https://doi.org/10.1109/TSMC.1979.4310076
+- Nielsen, A. A. (2007). The regularized iteratively reweighted MAD method for change detection in multi- and hyperspectral data. *IEEE Transactions on Image Processing*, 16(2), 463–478. https://doi.org/10.1109/TIP.2006.888195 — *Why here:* Defines the iteratively reweighted MAD (IR-MAD) transform that `change.py` implements for no-change calibration and change scoring.
+- Canty, M. J. (2019). *Image Analysis, Classification and Change Detection in Remote Sensing: With Algorithms for Python* (4th ed.). CRC Press. — *Why here:* Practical Python reference for IR-MAD, chi-square change statistics and radiometric normalisation; the closest textbook companion to this repo.
+- Key, C. H., & Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., *FIREMON: Fire Effects Monitoring and Inventory System* (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station. — *Why here:* Source of the Normalized Burn Ratio and the dNBR burn-severity approach used for the wildfire example in `indices.py`.
+- Otsu, N. (1979). A threshold selection method from gray-level histograms. *IEEE Transactions on Systems, Man, and Cybernetics*, 9(1), 62–66. https://doi.org/10.1109/TSMC.1979.4310076 — *Why here:* The automatic threshold used to turn continuous change scores into a change/no-change map without hand-tuned cut-offs.
 
 ## Citation
 
