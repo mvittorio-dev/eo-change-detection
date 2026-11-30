@@ -1,0 +1,76 @@
+# eo-change-detection
+
+**Multi-temporal change detection for Sentinel-2 and Landsat imagery: spectral indices, Change Vector Analysis, IR-MAD and machine-learning classifiers, in one lightweight Python package.**
+
+![CI](https://github.com/micvittorio-unh/eo-change-detection/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+
+![demo](docs/figures/change_detection_demo.png)
+
+## Why this matters
+
+Comparing two satellite images of the same place is one of the most useful things remote sensing can do. Analysts use it to map wildfire burn scars, new construction, flooding, deforestation, mining expansion and damage after a disaster or a conflict. Most open tutorials stop at "subtract two NDVI images". Real images, however, differ in sun angle, atmosphere and sensor calibration. This repo packages methods that hold up under those conditions, and it runs on a laptop.
+
+## What's inside
+
+| Module | Methods |
+|---|---|
+| `eochange.indices` | NDVI, NDWI, NBR, NDBI, **dNBR burn-severity classes** (USGS FIREMON thresholds) |
+| `eochange.change` | **Change Vector Analysis**, **IR-MAD** (Nielsen 2007) with robust chi-square calibration, **Otsu** automatic thresholding |
+| `eochange.classify` | Bi-temporal feature engineering (bands, differences, index deltas) + balanced **random-forest** change classifier with kappa reporting |
+| `eochange.synthetic` | Synthetic scene pairs with known burn, construction and flood events, for teaching and testing |
+| `eochange.io` | GeoTIFF read/write, **free Sentinel-2 search on Microsoft Planetary Computer (STAC)** |
+
+IR-MAD is **invariant to linear radiometric differences** between dates, and a unit test proves it. You can compare images from different seasons or sensors without heavy pre-processing.
+
+## Quick start
+
+```bash
+git clone https://github.com/micvittorio-unh/eo-change-detection
+cd eo-change-detection
+pip install -e ".[dev]"
+python examples/demo.py      # writes outputs/change_detection_demo.png
+pytest -q
+```
+
+```python
+from eochange import irmad, otsu_threshold, change_vector_analysis
+res = irmad(img_before, img_after)          # arrays shaped (bands, rows, cols)
+change_mask = res["p_change"] > 0.99        # probability-of-change map
+```
+
+## Using real imagery
+
+```bash
+pip install -e ".[geo]"
+```
+
+```python
+from eochange.io import search_sentinel2, read_stack
+items = search_sentinel2([-122.2, 39.6, -121.4, 40.0], "2018-06-01/2018-10-31")  # Camp Fire area
+# download/read bands B02,B03,B04,B08,B11,B12 for two dates, then call irmad(...)
+```
+
+Free sources: Sentinel-2 L2A (Copernicus / Planetary Computer), Landsat Collection 2 (USGS), Harmonized Landsat-Sentinel (NASA HLS).
+
+## Use cases
+
+- Wildfire burn-severity mapping and post-fire recovery
+- Rapid damage and change assessment for humanitarian response (OSINT)
+- Urban expansion and illegal construction monitoring
+- Flood extent mapping, deforestation and mining surveillance for environmental enforcement
+
+## Methods and references
+
+- Nielsen, A. A. (2007). The regularized iteratively reweighted MAD method for change detection in multi- and hyperspectral data. *IEEE Trans. Image Processing*, 16(2).
+- Canty, M. J. (2019). *Image Analysis, Classification and Change Detection in Remote Sensing* (4th ed.). CRC Press.
+- Key, C. H., & Benson, N. C. (2006). Landscape Assessment: Ground measure of severity (CBI) and remote sensing of severity (NBR). USDA FIREMON.
+- Otsu, N. (1979). A threshold selection method from gray-level histograms. *IEEE Trans. SMC*, 9(1).
+
+## Citation
+
+See [`CITATION.cff`](CITATION.cff). MIT-licensed. Reuse it, teach with it and build on it.
+
+---
+Developed by **Michele Vittorio**, Center for Analytics, University of New Haven.

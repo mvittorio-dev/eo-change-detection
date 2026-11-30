@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eo-change-detection"
+version = "0.1.0"
+description = "Multi-temporal Sentinel-2/Landsat change detection: spectral indices, CVA, IR-MAD and ML classifiers for land, disaster and infrastructure monitoring"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Michele Vittorio"}]
+requires-python = ">=3.10"
+keywords = ["remote-sensing", "change-detection", "sentinel-2", "landsat", "earth-observation", "machine-learning", "disaster-response", "osint"]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "scikit-learn>=1.3",
+  "matplotlib>=3.7"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+geo = [
+  "rasterio>=1.3",
+  "pystac-client>=0.7",
+  "planetary-computer>=1.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/micvittorio-unh/eo-change-detection"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
