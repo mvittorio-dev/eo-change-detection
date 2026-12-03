@@ -27,7 +27,7 @@ geo = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/micvittorio-unh/eo-change-detection"
+Homepage = "https://github.com/mvittorio-dev/eo-change-detection"
 
 [tool.setuptools.packages.find]
 where = ["src"]

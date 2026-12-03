@@ -2,7 +2,7 @@
 
 **Multi-temporal change detection for Sentinel-2 and Landsat imagery: spectral indices, Change Vector Analysis, IR-MAD and machine-learning classifiers, in one lightweight Python package.**
 
-![CI](https://github.com/micvittorio-unh/eo-change-detection/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/mvittorio-dev/eo-change-detection/actions/workflows/ci.yml/badge.svg)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
@@ -27,7 +27,7 @@ IR-MAD is **invariant to linear radiometric differences** between dates, and a u
 ## Quick start
 
 ```bash
-git clone https://github.com/micvittorio-unh/eo-change-detection
+git clone https://github.com/mvittorio-dev/eo-change-detection
 cd eo-change-detection
 pip install -e ".[dev]"
 python examples/demo.py      # writes outputs/change_detection_demo.png
@@ -73,4 +73,4 @@ Free sources: Sentinel-2 L2A (Copernicus / Planetary Computer), Landsat Collecti
 See [`CITATION.cff`](CITATION.cff). MIT-licensed. Reuse it, teach with it and build on it.
 
 ---
-Developed by **Michele Vittorio**, Center for Analytics, University of New Haven.
+Developed by **Michele Vittorio**.
