@@ -90,7 +90,7 @@ The writers are in `eochange.geoout` (`write_geotiff`, `write_vector`, `polygons
 
 - Nielsen, A. A. (2007). The regularized iteratively reweighted MAD method for change detection in multi- and hyperspectral data. *IEEE Transactions on Image Processing*, 16(2), 463–478. https://doi.org/10.1109/TIP.2006.888195
   Defines the iteratively reweighted MAD (IR-MAD) transform that `change.py` implements for no-change calibration and change scoring.
-- Canty, M. J. (2019). *Image Analysis, Classification and Change Detection in Remote Sensing: With Algorithms for Python* (4th ed.). CRC Press.
+- Canty, M. J. (2019). *Image Analysis, Classification and Change Detection in Remote Sensing: With Algorithms for Python* (4th ed.). CRC Press. https://doi.org/10.1201/9780429464348
   Practical Python reference for IR-MAD, chi-square change statistics and radiometric normalisation; the closest textbook companion to this repo.
 - Key, C. H., & Benson, N. C. (2006). Landscape assessment: Ground measure of severity, the Composite Burn Index; and remote sensing of severity, the Normalized Burn Ratio. In D. C. Lutes et al., *FIREMON: Fire Effects Monitoring and Inventory System* (Gen. Tech. Rep. RMRS-GTR-164-CD, pp. LA 1–51). USDA Forest Service, Rocky Mountain Research Station.
   Source of the Normalized Burn Ratio and the dNBR burn-severity approach used for the wildfire example in `indices.py`.
