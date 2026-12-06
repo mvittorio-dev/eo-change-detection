@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "eo-change-detection"
 version = "0.1.0"
-description = "Multi-temporal Sentinel-2/Landsat change detection: spectral indices, CVA, IR-MAD and ML classifiers for land, disaster and infrastructure monitoring"
+description = "Change detection for Sentinel-2 and Landsat: spectral indices, CVA, IR-MAD and ML classifiers for disasters, construction, floods and deforestation"
 readme = "README.md"
 license = {text = "MIT"}
 authors = [{name = "Michele Vittorio"}]
