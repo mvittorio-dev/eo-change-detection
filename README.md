@@ -61,6 +61,31 @@ Free sources: Sentinel-2 L2A (Copernicus / Planetary Computer), Landsat Collecti
 - Urban expansion and illegal construction monitoring
 - Flood extent mapping, deforestation and mining surveillance for environmental enforcement
 
+## Maps and GIS files
+
+`python examples/gis_outputs.py` writes the results as standard GIS files and draws the map below. Copies are in [`docs/sample_outputs/`](docs/sample_outputs/) (synthetic Sentinel-2-like scene, 10 m pixels, placed in UTM zone 33N).
+
+![map](docs/figures/change_map.png)
+
+| File | Contents |
+|---|---|
+| [`change.tif`](docs/sample_outputs/change.tif) | bands: cva_magnitude, irmad_chi2, rf_class, dnbr |
+| [`change_patches.gpkg`](docs/sample_outputs/change_patches.gpkg) | one polygon per changed patch from the random forest, with class and area |
+
+GeoTIFFs are tiled and compressed with overviews, and every band is named. GeoPackages can hold several layers. Both open directly in ArcGIS Pro (drag into the map or Add Data), QGIS (Layer > Add Layer, or drag and drop) and GeoLibre, and in Python:
+
+```python
+import rasterio
+with rasterio.open("docs/sample_outputs/change.tif") as src:
+    print(src.crs, src.descriptions)
+    band1 = src.read(1)
+import geopandas as gpd
+print(gpd.list_layers("docs/sample_outputs/change_patches.gpkg"))
+gdf = gpd.read_file("docs/sample_outputs/change_patches.gpkg")
+```
+
+The writers are in `eochange.geoout` (`write_geotiff`, `write_vector`, `polygons_from_labels`) if you want the same outputs from your own data. They need `pip install ".[gis]"` (rasterio, geopandas, pyarrow).
+
 ## References
 
 - Nielsen, A. A. (2007). The regularized iteratively reweighted MAD method for change detection in multi- and hyperspectral data. *IEEE Transactions on Image Processing*, 16(2), 463–478. https://doi.org/10.1109/TIP.2006.888195
