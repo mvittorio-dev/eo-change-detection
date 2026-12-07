@@ -86,6 +86,10 @@ gdf = gpd.read_file("docs/sample_outputs/change_patches.gpkg")
 
 The writers are in `eochange.geoout` (`write_geotiff`, `write_vector`, `polygons_from_labels`) if you want the same outputs from your own data. They need `pip install ".[gis]"` (rasterio, geopandas, pyarrow).
 
+## Learning with this repo
+
+If you are studying change detection, this repo doubles as a course module: IR-MAD and CVA from first principles, preprocessing real Sentinel-2 and Landsat imagery, and validating a change map when ground truth is scarce. The questions and exercises are in [LEARNING.md](LEARNING.md), with answer sketches you can open after trying them. Corrections and better answers are welcome.
+
 ## References
 
 - Nielsen, A. A. (2007). The regularized iteratively reweighted MAD method for change detection in multi- and hyperspectral data. *IEEE Transactions on Image Processing*, 16(2), 463–478. https://doi.org/10.1109/TIP.2006.888195
